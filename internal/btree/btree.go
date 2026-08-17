@@ -435,7 +435,7 @@ func (t *BTree) mergeNodes(n *node, sepIdx int, left, right *node) error {
 	} else {
 		left.keys = append(left.keys, clone(n.keys[sepIdx]))
 		left.keys = append(left.keys, right.keys...)
-		left.kids = append(left.kids, right.kids[1:]...)
+		left.kids = append(left.kids, right.kids...)
 	}
 	n.keys = append(n.keys[:sepIdx], n.keys[sepIdx+1:]...)
 	n.kids = append(n.kids[:sepIdx+1], n.kids[sepIdx+2:]...)
